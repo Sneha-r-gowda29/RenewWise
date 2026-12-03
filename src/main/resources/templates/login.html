@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RenewWise</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b100e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f1f5f3;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: #121c18;
+            border: 1px solid #263a31;
+            border-radius: 18px;
+            padding: 38px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: #164638;
+            color: #31d6a1;
+            border-radius: 13px;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            color: #35d6a3;
+        }
+
+        .brand p {
+            color: #91a79b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #91a79b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #cbd8d1;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0c1410;
+            border: 1px solid #293b32;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #27c995;
+        }
+
+        input::placeholder {
+            color: #71847a;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #20bd8b;
+            border: none;
+            border-radius: 9px;
+            color: #07130e;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: #35d6a3;
+        }
+
+        .message {
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .error {
+            background: #4a2424;
+            color: #ffaaaa;
+        }
+
+        .success {
+            background: #164638;
+            color: #70e6b8;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #91a79b;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #35d6a3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: #65796e;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <div class="logo">✦</div>
+        <h1>RenewWise</h1>
+        <p>Smart Document Management</p>
+    </div>
+
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">Log in to manage your important documents.</p>
+
+    <div th:if="${param.error}" class="message error">
+        Invalid email or password. Please try again.
+    </div>
+
+    <div th:if="${param.logout}" class="message success">
+        You have been logged out successfully.
+    </div>
+
+    <div th:if="${successMessage}"
+         class="message success"
+         th:text="${successMessage}">
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <div class="form-group">
+            <label for="username">Email Address</label>
+            <input type="email"
+                   id="username"
+                   name="username"
+                   placeholder="Enter your registered email"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a th:href="@{/register}">Create Account</a>
+    </div>
+
+    <div class="footer">
+        © 2026 RenewWise. Stay prepared, renew on time.
+    </div>
+
+</div>
+
+</body>
+</html>
