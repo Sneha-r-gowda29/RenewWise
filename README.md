@@ -70,13 +70,7 @@ git clone https://github.com/Sneha-r-gowda29/RenewWise.git
 CREATE DATABASE renewwise;
 ```
 
-4. Configure your database and email settings in `application.properties`.
 
-5. Run the application:
-
-```bash
-.\mvnw.cmd spring-boot:run
-```
 
 6. Open your browser and visit:
 
@@ -84,9 +78,6 @@ CREATE DATABASE renewwise;
 http://localhost:8080
 ```
 
-## Security Note
-
-Database credentials and Gmail App Passwords should be configured locally. Never commit passwords or sensitive configuration files to the public repository.
 
 ## Project Objective
 
