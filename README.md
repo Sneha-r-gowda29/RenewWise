@@ -1,34 +1,53 @@
 # RenewWise – Smart Document Expiry & Renewal Reminder System
 
-RenewWise is a web-based document management system developed using Java Spring Boot and MySQL. It helps users manage important documents and receive automatic email notifications before their documents expire.
+**Never miss an important document renewal again!**
 
-## Features
+RenewWise is a web-based document management and expiry tracking application developed using Java, Spring Boot and MySQL. It allows users to securely manage their important documents, monitor expiry dates and receive automated email reminders before documents expire.
 
-- **User Authentication:** Secure user registration, login and logout.
+The system aims to simplify document management and help users avoid missing important renewal deadlines.
+
+## Key Features
+
+- **User Registration & Authentication:** Users can create accounts, log in and securely access their accounts.
 - **Document Management:** Add, view and delete personal documents.
-- **Document Upload:** Upload and store important documents.
-- **Expiry Tracking:** Track document expiry dates and view their current status.
-- **Automated Email Reminders:** Receive email notifications 30 days, 7 days and 1 day before expiry, as well as on the expiry date.
-- **Missed Reminder Handling:** Checks for eligible missed reminders when the application starts.
-- **User-Specific Data:** Each user can access and manage their own documents.
+- **Document Upload:** Upload and store document files.
+- **Expiry Date Tracking:** Monitor document expiry dates and remaining validity.
+- **Document Status:** Automatically categorizes documents as Valid, Expiring Soon, Expires Today or Expired.
+- **Automated Email Notifications:** Sends reminders 30 days, 7 days and 1 day before expiry, and on the expiry date.
+- **Missed Reminder Handling:** Checks for eligible missed reminders when the application starts again.
+- **User-Specific Document Access:** Each user can manage their own documents.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Java | Backend programming |
-| Spring Boot | Application framework |
+| Java 21 | Backend programming |
+| Spring Boot | Application development |
 | Spring Security | Authentication and access control |
-| Spring Data JPA | Database operations |
-| MySQL | Database |
-| HTML, CSS | Frontend |
-| Maven | Dependency management |
+| Spring Data JPA | Database interaction |
+| MySQL | Relational database |
+| HTML & CSS | User interface |
+| Maven | Build and dependency management |
 | Gmail SMTP | Email notifications |
+
+## Application Architecture
+
+RenewWise follows a layered application structure:
+
+1. **Presentation Layer:** HTML templates provide the user interface.
+2. **Controller Layer:** Handles HTTP requests, registration, login and document operations.
+3. **Service Layer:** Implements application logic, including email notifications and expiry reminders.
+4. **Repository Layer:** Communicates with the MySQL database using Spring Data JPA.
+5. **Database Layer:** Stores user information, document details and reminder logs.
 
 ## Project Structure
 
 ```text
 RenewWise/
+│
+├── .mvn/
+│   └── wrapper/
+│
 ├── src/
 │   ├── main/
 │   │   ├── java/com/renewwise/
@@ -36,53 +55,110 @@ RenewWise/
 │   │   │   ├── controller/
 │   │   │   ├── model/
 │   │   │   ├── repository/
-│   │   │   └── service/
+│   │   │   ├── service/
+│   │   │   └── RenewwiseApplication.java
+│   │   │
 │   │   └── resources/
 │   │       └── templates/
+│   │           ├── index.html
+│   │           ├── login.html
+│   │           └── register.html
+│   │
 │   └── test/
-├── .mvn/
+│
+├── .gitignore
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
 └── README.md
 ```
 
-## Requirements
+## Getting Started
 
-- Java 21 or compatible JDK
+Follow these instructions to run RenewWise on your local computer.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Java Development Kit (JDK 21)
 - MySQL Server 8
-- Maven (or the included Maven Wrapper)
-- Gmail account with an App Password for email notifications
+- An IDE such as Visual Studio Code or IntelliJ IDEA
+- A Gmail account with an App Password for email notifications
 
-## Setup and Installation
+### 1. Clone the Repository
 
-1. Clone the repository:
+Open a terminal and execute:
 
 ```bash
 git clone https://github.com/Sneha-r-gowda29/RenewWise.git
 ```
 
-2. Open the project in your IDE.
+Navigate to the project directory:
 
-3. Create a MySQL database:
+```bash
+cd RenewWise
+```
+
+### 2. Create the Database
+
+Open MySQL Workbench or your MySQL terminal and execute:
 
 ```sql
 CREATE DATABASE renewwise;
 ```
 
+### 3. Configure Application Properties
 
+The actual `application.properties` file is intentionally excluded from this public repository to protect credentials.
 
-6. Open your browser and visit:
+Create a local `application.properties` file under:
+
+`src/main/resources/`
+
+Configure the following settings using your own database and email credentials:
+
+- MySQL database URL, username and password
+- Spring JPA configuration
+- Gmail SMTP host and port
+- Gmail account username and App Password
+
+Never upload your actual passwords or sensitive configuration to GitHub.
+
+### 4. Run the Application
+
+For Windows, execute:
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+For Linux or macOS, execute:
+
+```bash
+./mvnw spring-boot:run
+```
+
+### 5. Access RenewWise
+
+Once the application starts successfully, open your browser and visit:
 
 ```text
 http://localhost:8080
 ```
 
-
-## Project Objective
-
-The objective of RenewWise is to simplify document expiry management by providing a centralized platform with automated reminders, helping users avoid missing important renewal deadlines.
+Register an account and start managing your documents.
 
 
 
-GitHub: [Sneha-r-gowda29](https://github.com/Sneha-r-gowda29)
+## Project Information
+
+**Project Name:** RenewWise
+
+**Domain:** Web Application Development
+
+**GitHub Repository:** [RenewWise](https://github.com/Sneha-r-gowda29/RenewWise)
+
+---
+
+*RenewWise – Stay organized. Stay informed. Never miss a renewal.*
